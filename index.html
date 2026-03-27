@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Memória - PS4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+  <header>
+    <div class="ps-logo">PlayStation 4 · Jogo da Memória</div>
+    <h1>MEMORY GAME</h1>
+  </header>
+
+  <div class="hud">
+    <div class="hud-item">
+      <span class="hud-label">Tempo</span>
+      <span class="hud-value" id="hud-tempo">0s</span>
+    </div>
+    <div class="hud-sep"></div>
+    <div class="hud-item">
+      <span class="hud-label">Jogadas</span>
+      <span class="hud-value" id="hud-jogadas">0</span>
+    </div>
+    <div class="hud-sep"></div>
+    <div class="hud-item">
+      <span class="hud-label">Pares</span>
+      <span class="hud-value" id="hud-pares">0 / 8</span>
+    </div>
+  </div>
+
+  <div id="status">Encontre os pares!</div>
+  
+  <div id="grid"></div>
+
+  <div class="btn-row">
+    <button onclick="reiniciar()">⟳ Reiniciar</button>
+  </div>
+
+  <div id="win-overlay">
+    <div class="win-box">
+      <div class="win-emoji">🏆</div>
+      <div class="win-title">MISSÃO COMPLETA!</div>
+      <div class="stars" id="win-stars">★★★</div>
+      <div class="win-stats" id="win-stats"></div>
+      <button onclick="reiniciar()">▶ JOGAR NOVAMENTE</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script> </body>
+</html>

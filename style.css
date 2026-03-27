@@ -1,0 +1,172 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  background: #050a13;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(0,112,255,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,200,255,0.08) 0%, transparent 50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px 40px;
+  color: #e0eaff;
+}
+
+/* Efeito de linhas na tela (Scanline) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px);
+  pointer-events: none;
+  z-index: 100;
+}
+
+header { text-align: center; margin-bottom: 28px; }
+
+.ps-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #0078ff;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #ffffff 30%, #0078ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.hud {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 26px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,120,255,0.2);
+  border-radius: 12px;
+  padding: 12px 28px;
+  backdrop-filter: blur(10px);
+}
+
+.hud-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hud-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #0078ff; opacity: 0.8; }
+.hud-value { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 700; color: #fff; min-width: 60px; text-align: center; }
+.hud-sep { width: 1px; height: 36px; background: rgba(0,120,255,0.25); }
+
+#status {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #0af;
+  margin-bottom: 20px;
+  min-height: 20px;
+  text-align: center;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(4, 110px);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 750px) {
+  #grid { grid-template-columns: repeat(4, 80px); gap: 10px; }
+  .card { width: 80px; height: 110px; }
+}
+
+.card { width: 110px; height: 148px; perspective: 800px; cursor: pointer; }
+
+.card-inner {
+  width: 100%; height: 100%; position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 10px;
+}
+
+.card.flip .card-inner { transform: rotateY(180deg); }
+
+.face {
+  width: 100%; height: 100%; position: absolute;
+  backface-visibility: hidden; border-radius: 10px; overflow: hidden;
+}
+
+/* Costas da carta (visão inicial) */
+.front {
+  background: linear-gradient(135deg, #0d1b35 0%, #0a1428 100%);
+  border: 1px solid rgba(0,120,255,0.35);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 20px rgba(0,80,200,0.15), inset 0 0 30px rgba(0,0,0,0.4);
+}
+
+.front-icon { font-size: 36px; opacity: 0.5; filter: drop-shadow(0 0 8px #0078ff); }
+
+/* Frente da carta (a foto do jogo) */
+.back {
+  transform: rotateY(180deg);
+  background: #000;
+  border: 1px solid rgba(0,180,255,0.4);
+  box-shadow: 0 0 24px rgba(0,120,255,0.25);
+}
+
+.back img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card:hover:not(.flip) .card-inner { transform: rotateY(8deg) scale(1.04); transition: transform 0.2s ease; }
+
+.card.matched .card-inner { box-shadow: 0 0 20px rgba(0,255,160,0.5); }
+.card.matched .back { border-color: rgba(0,255,160,0.6); }
+.card.matched .back::after {
+  content: '✓'; position: absolute; top: 4px; right: 6px; font-size: 14px;
+  color: #00ffa0; text-shadow: 0 0 8px #00ffa0;
+}
+
+/* Botões */
+button {
+  font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; padding: 12px 30px;
+  border: 1px solid rgba(0,120,255,0.5); border-radius: 8px;
+  background: rgba(0,80,200,0.15); color: #7cc4ff; cursor: pointer;
+  transition: all 0.2s; backdrop-filter: blur(8px);
+}
+button:hover {
+  background: rgba(0,100,255,0.3); border-color: rgba(0,180,255,0.8);
+  color: #fff; box-shadow: 0 0 20px rgba(0,120,255,0.4); transform: translateY(-1px);
+}
+
+/* Tela de Vitória */
+#win-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,5,20,0.85);
+  backdrop-filter: blur(8px); z-index: 200; align-items: center;
+  justify-content: center; flex-direction: column; gap: 20px;
+}
+#win-overlay.show { display: flex; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.win-box {
+  text-align: center; border: 1px solid rgba(0,200,255,0.4); border-radius: 20px;
+  padding: 48px 60px; background: rgba(5,15,35,0.95); box-shadow: 0 0 60px rgba(0,120,255,0.3);
+}
+.win-emoji { font-size: 56px; margin-bottom: 10px; }
+.win-title {
+  font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900;
+  background: linear-gradient(135deg, #fff 30%, #0af 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px;
+}
+.win-stats { font-size: 18px; color: #7cc4ff; margin-bottom: 28px; letter-spacing: 1px; }
+.stars { font-size: 32px; margin-bottom: 20px; letter-spacing: 6px; }
